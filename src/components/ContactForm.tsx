@@ -4,7 +4,8 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 
 const SITE2CRM_API = "https://api.site2crm.io/api/public/leads";
-const SITE2CRM_ORG_KEY = "org_jUITQNG0ZcPF_KJ0vplRQV8rwWk0pvR9";
+// Form key: can only add leads to this form. Never put the org master key here.
+const SITE2CRM_FORM_KEY = "ef4ff7f46e09db1ce888";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
@@ -21,7 +22,7 @@ export default function ContactForm() {
     try {
       await fetch(SITE2CRM_API, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Org-Key": SITE2CRM_ORG_KEY },
+        headers: { "Content-Type": "application/json", "X-Form-Key": SITE2CRM_FORM_KEY },
         body: JSON.stringify({
           name: formData.name || "(not provided)",
           email: formData.email,
@@ -54,7 +55,7 @@ export default function ContactForm() {
     try {
       const response = await fetch(SITE2CRM_API, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Org-Key": SITE2CRM_ORG_KEY },
+        headers: { "Content-Type": "application/json", "X-Form-Key": SITE2CRM_FORM_KEY },
         body: JSON.stringify({
           name: form.name || "(not provided)",
           email: form.email,

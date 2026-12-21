@@ -123,7 +123,7 @@ export default function SEOAuditTool() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Org-Key": "org_jUITQNG0ZcPF_KJ0vplRQV8rwWk0pvR9",
+          "X-Form-Key": "e678313e9f042bbad99e",
         },
         body: JSON.stringify({
           email: email.trim(),

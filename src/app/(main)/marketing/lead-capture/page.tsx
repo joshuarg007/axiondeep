@@ -222,7 +222,7 @@ export default function LeadCapturePage() {
           <p className="text-gray-400 mb-8">
             The chat widget in the bottom-right corner is a live Site2CRM instance. Try sending a message, that&apos;s exactly what your customers would experience.
           </p>
-          <Site2CRMWidget orgKey="org_jUITQNG0ZcPF_KJ0vplRQV8rwWk0pvR9" />
+          <Site2CRMWidget formKey="ef4ff7f46e09db1ce888" />
         </div>
       </section>
 
