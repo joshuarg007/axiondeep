@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 
 interface Site2CRMWidgetProps {
-  orgKey: string;
+  formKey: string;
   containerId?: string;
 }
 
 export default function Site2CRMWidget({
-  orgKey,
+  formKey,
   containerId = "s2c-form"
 }: Site2CRMWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,7 +21,7 @@ export default function Site2CRMWidget({
     const script = document.createElement("script");
     script.src = "https://api.site2crm.io/api/public/forms/widget.js";
     script.async = true;
-    script.setAttribute("data-org-key", orgKey);
+    script.setAttribute("data-form-key", formKey);
     script.setAttribute("data-container", containerId);
     script.setAttribute("data-source", "axiondeep.com");
 
@@ -36,7 +36,7 @@ export default function Site2CRMWidget({
         }
       }
     };
-  }, [orgKey, containerId]);
+  }, [formKey, containerId]);
 
   return (
     <div ref={containerRef}>
